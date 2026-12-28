@@ -1,0 +1,9 @@
+<p>Navigation Menu</p>
+<nav>
+  <a routerLink="home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+  <a routerLink="about" routerLinkActive="active">About</a>
+  <a routerLink="contact" routerLinkActive="active" >Contact</a>
+  <!-- <a [routerLink]="['/student', 'student.id']" routerLinkActive="active" >View Details</a> -->
+ <a [routerLink]="['/student']" >All Students</a>
+
+</nav>
