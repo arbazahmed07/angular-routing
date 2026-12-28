@@ -4,11 +4,21 @@ import { Contact } from './components/contact/contact';
 import { About } from './components/about/about';
 import { StudentDetails } from './components/student-details/student-details';
 import { Student } from './components/student/student';
+import { Login } from './components/login/login';
+import { authGuard } from './services/auth.guard';
 
 export const routes: Routes = [
     {
+        path: '',
+        component: Login
+    },
+    {
         path: 'home',
         component: Home
+    },
+    {
+        path: 'login',
+        component: Login
     },
     {
         path: 'about',
@@ -25,7 +35,8 @@ export const routes: Routes = [
     },
     {
         path: 'student',
-        component: Student
+        component: Student,
+        canActivate: [authGuard]
     }
 
 ];
