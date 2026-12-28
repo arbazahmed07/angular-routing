@@ -1,12 +1,18 @@
+<a [routerLink]="['/student']" [queryParams]="{ course: 'Angular' }">
+  Angular Students
+</a>
 
-  <a [routerLink]="['/student']" [queryParams]="{ course: 'Angular' }">Angular Students</a>
-  &nbsp;
-    <a [routerLink]="['/student']" [queryParams]="{ course: 'Python' }">Python Students</a>
+&nbsp;
 
+<a [routerLink]="['/student']" [queryParams]="{ course: 'Python' }">
+  Python Students
+</a>
+
+<button (click)="logout()">Logout</button>
 
 <p>Student Management</p>
-<p>{{ selectedCourse || 'All Courses' }}</p>
 
+<p>{{ selectedCourse || 'All Courses' }}</p>
 
 <table border="1" cellpadding="10">
   <tr>
@@ -30,7 +36,5 @@
     </tr>
   }
 </table>
-
-
 
 <p>Total Students: {{ students.length }}</p>

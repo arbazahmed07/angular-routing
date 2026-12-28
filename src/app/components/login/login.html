@@ -1,1 +1,23 @@
-<p>login works!</p>
+<h2>Login Form</h2>
+
+<form (ngSubmit)="login()">
+
+  UserName:
+  <input
+    type="text"
+    name="username"
+    [(ngModel)]="username"
+  >
+
+  Password:
+  <input
+    type="password"
+    name="password"
+    [(ngModel)]="password"
+  >
+
+  <br>
+
+  <button type="submit">Login</button>
+
+</form>

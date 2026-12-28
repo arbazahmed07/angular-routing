@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Userdata } from '../../services/userdata';
+import { Auth } from '../../services/auth';
 
 @Component({
   selector: 'app-student',
@@ -13,7 +14,8 @@ export class Student {
   students: any[] = [];
   selectedCourse = '';
 
-  constructor(private route: ActivatedRoute, private sc: Userdata) {
+  constructor(private route: ActivatedRoute,
+     private sc: Userdata, private auth: Auth, private router: Router) {
 
     const allStudents = this.sc.getStudents();
 
@@ -31,5 +33,9 @@ export class Student {
 
     });
 
+  }
+  logout() {
+    this.auth.logout();
+    this.router.navigate(['/login']);
   }
 }
