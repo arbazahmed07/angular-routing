@@ -18,7 +18,9 @@ export const routes: Routes = [
     },
     {
         path: 'login',
-        component: Login
+        loadComponent: () => import('./components/login/login')
+        .then(m => m.Login)
+        // component: Login
     },
     {
         path: 'about',
@@ -27,7 +29,8 @@ export const routes: Routes = [
     },
     {
         path: 'contact',
-        component: Contact
+        component: Contact,
+         canActivate: [authGuard]
     },
     {
         path: 'student/:id',
