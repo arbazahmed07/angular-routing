@@ -1,0 +1,52 @@
+<h2>Register Form</h2>
+
+<form (ngSubmit)="register()">
+
+  Username:
+  <input
+    type="text"
+    name="username"
+    [(ngModel)]="username"
+  >
+
+  <br><br>
+
+  Email:
+  <input
+    type="email"
+    name="email"
+    [(ngModel)]="email"
+  >
+
+  <br><br>
+
+  Password:
+  <input
+    type="password"
+    name="password"
+    [(ngModel)]="password"
+  >
+
+  <br><br>
+
+  Confirm Password:
+  <input
+    type="password"
+    name="confirmPassword"
+    [(ngModel)]="confirmPassword"
+  >
+
+  <br><br>
+  <hr>
+
+  @if(errorMessage) {
+    <p style="color: red;">{{ errorMessage }}</p>
+  }
+
+  @if(successMessage) {
+    <p style="color: green;">{{ successMessage }}</p>
+  }
+
+  <button type="submit">Register</button>
+
+</form>

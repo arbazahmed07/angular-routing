@@ -5,13 +5,13 @@ import { Injectable } from '@angular/core';
 })
 export class ValidationService {
 
-  getMessages(filed: string): string {
+  getMessages(field: string): string {
     const messages: any = {
       username: 'Username is required',
       password: 'Password is required',
       email: 'Email is required'
     }
-    return messages[filed] || 'Invalid input';
+    return messages[field] || 'Invalid input';
 
   }
 

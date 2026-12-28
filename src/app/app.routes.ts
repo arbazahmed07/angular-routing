@@ -23,6 +23,12 @@ export const routes: Routes = [
         // component: Login
     },
     {
+        path: 'register',
+        loadComponent: () => import('./components/register/register')
+        .then(m => m.Register)
+
+    },
+    {
         path: 'about',
         component: About
 
